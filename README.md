@@ -10,7 +10,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=for-the-badge&logo=neo4j&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-EB5E28?style=for-the-badge)
 
 </div>
@@ -27,6 +27,7 @@ Online fraud is a two-sided problem. Victims get phished, and the stolen money d
 |---|---|---|
 | **[ShieldNetX](./shieldnetx)** | Customer Shield | Real-time phishing and smishing detection that intercepts malicious links before they open |
 | **[TraceNetX](./tracenetx)** | Bank Shield | AML mule-account detection and money-trail tracing using graph intelligence and an ML ensemble |
+| **[Mobile App](mobile/sentinel-android)** | Customer Shield (Android) | Native Android app (Java/Kotlin) with an Accessibility Service that intercepts links system-wide before any browser opens |
 
 Threat intelligence flows from ShieldNetX into TraceNetX, so a scam blocked on one phone becomes a lead against the accounts behind it.
 
@@ -100,7 +101,7 @@ Detects phishing in real time, on the device, before the user is exposed.
 
 **Delivery surfaces**
 - **Chrome extension** for in-browser protection
-- **Android app** (Flutter) with a **Kotlin Accessibility Service** bridge that intercepts links system-wide, before any browser opens
+- **Android app** (native Java/Kotlin, Android Studio) with an **Accessibility Service** that intercepts links system-wide, before any browser opens
 - **FastAPI sentinel backend** for scoring and orchestration
 - **Zero configuration** for the end user
 
@@ -147,7 +148,7 @@ Most tools catch the criminal at the end of the chain. TraceNetX finds the **dea
 | Graph | Neo4j, NetworkX |
 | Backend | Python, FastAPI, Uvicorn |
 | Frontend | React, Cytoscape.js |
-| Mobile | Flutter, Kotlin (Accessibility Service) |
+| Mobile | Java/Kotlin (Android Studio), Accessibility Service |
 | Browser | Chrome Extension (Manifest V3) |
 | Infra | Docker |
 
@@ -156,13 +157,13 @@ Most tools catch the criminal at the end of the chain. TraceNetX finds the **dea
 ## Repository Structure
 
 ```
-cybernetx/
-├── shieldnetx/     # Phishing detection: extension, Android app, backend
-├── tracenetx/      # Fraud graph platform: backend, frontend, docs
+CyberNetX/
+├── shieldnetx/   # Phishing detection: sentinel backend, Ghost Sandbox, Chrome extension, APK analysis
+├── tracenetx/    # Mule detection + money tracing: FastAPI backend, Neo4j, React UI
+├── mobile/
+│   └── sentinel-android/   # Android app (Android Studio, Java/Kotlin + Accessibility Service)
 └── README.md
 ```
-
----
 
 ## Getting Started
 
@@ -190,6 +191,12 @@ Each ShieldNetX component (extension, Android app, backend) has its own setup in
 
 
 > Make sure the Neo4j credentials in your environment match the backend configuration. Never commit credentials to the repository.
+
+### Mobile (Android)
+
+1. Open `mobile/sentinel-android` in Android Studio and let Gradle sync.
+2. Set the backend URL in the app config.
+3. Run on a device, then enable the ShieldNetX Accessibility Service in Android settings.
 
 ---
 

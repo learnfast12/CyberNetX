@@ -38,7 +38,7 @@ async function analyzeURL() {
       document.getElementById('scanContent').innerHTML = `<div class="no-scan" style="color:#ff3366">Error: ${res.status} ${res.statusText}</div>`;
     } else {
       const data = await res.json();
-      show(data.threat_score, data.threat_level, url, data.signals);
+      show(data.threat_score, data.threat_level, url, data.signals?.ai_analysis?.flags || []);
     }
   } catch(e) {
     document.getElementById('scanContent').innerHTML = '<div class="no-scan" style="color:#ff3366">Backend not reachable.<br>Is the sentinel backend running on port 8000?</div>';

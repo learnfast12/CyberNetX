@@ -15,3 +15,4 @@ google-services.json
 
 # malware test samples, never publish
 shieldnetx/apk-analysis/testmalware/
+.env
